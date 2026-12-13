@@ -1,0 +1,3 @@
+# The hub is one of its own Applications
+
+The Users API registers itself as an Application, declares its own Permissions (such as `users:deactivate` and `applications:register`) and grants them through Roles like any other Application. An Administrator is simply a User holding those Roles; there is no `is_admin` flag. We chose this so that one set of rules governs access everywhere, this service included: administrator powers can be granted, split, delegated through Groups and revoked with exactly the same mechanism every Application uses, instead of a second, special-case mechanism that every check would have to know about.
