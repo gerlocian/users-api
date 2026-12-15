@@ -9,7 +9,8 @@ from tests.fakes import FakeClock
 
 @pytest.fixture
 def settings():
-    return Settings(storage="memory")
+    # Read from the environment so USERS_API_STORAGE picks the backend for the whole suite.
+    return Settings()
 
 
 @pytest.fixture

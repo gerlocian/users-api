@@ -10,5 +10,5 @@ class FakeClock:
     def now(self) -> datetime:
         return self._now
 
-    def advance(self, **delta: float) -> None:
-        self._now += timedelta(**delta)
+    def advance(self, delta: timedelta) -> None:
+        self._now += delta
