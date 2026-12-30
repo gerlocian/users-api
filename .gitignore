@@ -151,7 +151,7 @@ activemq-data/
 
 # Environments
 .env
-.envrc
+# .envrc is committed: it only selects the virtual environment and loads .env (which stays ignored).
 .venv
 env/
 venv/
