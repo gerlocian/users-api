@@ -1,4 +1,4 @@
-VIRTUAL_ENV ?= .venv
+VIRTUAL_ENV := .venv
 PYTHON := $(VIRTUAL_ENV)/bin/python
 
 $(PYTHON):
