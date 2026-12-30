@@ -32,7 +32,7 @@ dev: $(INSTALLED)
 
 .PHONY: test
 test: $(INSTALLED)
-	@$(PYTHON) -m pytest
+	@USERS_API_STORAGE=memory $(PYTHON) -m pytest
 
 .PHONY: test-postgres
 test-postgres: $(INSTALLED) db-up

@@ -4,7 +4,7 @@ import pytest
 from alembic import command
 from alembic.config import Config as AlembicConfig
 from fastapi.testclient import TestClient
-from sqlalchemy import text
+from sqlalchemy import make_url, text
 
 import app.models.users  # noqa: F401  (registers the tables on Base.metadata)
 from app.api.caller import get_caller
@@ -22,7 +22,13 @@ ADMINISTRATOR_ID = uuid4()
 def database_url():
     """The real-store run's database, or None for the in-memory run."""
     config = Config()
-    return config.database_url if config.storage == "postgres" else None
+    if config.storage != "postgres":
+        return None
+    # The suite empties every table before each test: never point it at real data.
+    database_name = make_url(config.database_url).database or ""
+    if not database_name.endswith("_test"):
+        pytest.exit(f"Refusing to run tests against {database_name!r}: use a *_test database.")
+    return config.database_url
 
 
 @pytest.fixture(scope="session", autouse=True)

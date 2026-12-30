@@ -59,6 +59,15 @@ def test_an_invalid_email_is_refused(client):
     response = client.post("/v1/users", json={**ADA, "email": "not-an-email"})
 
     assert response.status_code == 422
+    assert response.json()["code"] == "invalid_request"
+    assert response.json()["errors"][0]["field"] == "email"
+
+
+def test_a_malformed_user_id_is_refused(client):
+    response = client.get("/v1/users/not-a-uuid")
+
+    assert response.status_code == 422
+    assert response.json()["code"] == "invalid_request"
 
 
 def test_a_user_records_when_they_were_created(client, clock):

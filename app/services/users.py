@@ -1,3 +1,4 @@
+from dataclasses import replace
 from uuid import UUID, uuid4
 
 from app.clock import Clock
@@ -21,16 +22,13 @@ class UsersService:
         email = normalize_email(demographics.email)
         user = User(
             id=uuid4(),
-            demographics=Demographics(
-                name=demographics.name,
-                email=email,
-                address=demographics.address,
-                date_of_birth=demographics.date_of_birth,
-            ),
+            demographics=replace(demographics, email=email),
             status=UserStatus.ACTIVE,
             created_at=self._clock.now(),
         )
         with self._uow as uow:
+            # Checked here for a clear answer; the Repository still refuses a duplicate
+            # that slips in between this check and the commit (two concurrent requests).
             if uow.users.get_by_email(email) is not None:
                 raise EmailAlreadyInUse()
             uow.users.add(user)

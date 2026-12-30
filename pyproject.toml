@@ -20,8 +20,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "httpx2>=2.18",
-    "mypy>=1.13",  # Starlette's TestClient prefers httpx2 over httpx
+    "httpx2>=2.18",  # Starlette's TestClient prefers httpx2 over httpx
+    "mypy>=1.13",
     "pytest>=8",
     "ruff>=0.6",
 ]
