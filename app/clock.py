@@ -3,7 +3,7 @@ from typing import Protocol
 
 
 class Clock(Protocol):
-    """The only source of the current time; every expiry decision goes through it."""
+    """The only source of the current time: every timestamp and expiry decision goes through it."""
 
     def now(self) -> datetime: ...
 
