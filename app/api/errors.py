@@ -21,7 +21,8 @@ STATUS_CODES: dict[type[DomainError], int] = {
 
 def domain_error_handler(request: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, DomainError)
-    status_code = STATUS_CODES.get(type(exc), 400)
+    # Walk the class hierarchy so a subclass inherits its parent's status code.
+    status_code = next((STATUS_CODES[c] for c in type(exc).__mro__ if c in STATUS_CODES), 400)
     headers = {"WWW-Authenticate": "Bearer"} if status_code == 401 else None
     return JSONResponse(
         status_code=status_code,

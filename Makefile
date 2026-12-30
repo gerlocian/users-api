@@ -36,6 +36,9 @@ test: $(INSTALLED)
 
 .PHONY: test-postgres
 test-postgres: $(INSTALLED) db-up
+	@docker compose exec -T postgres psql -U users_api -d users_api -tAc \
+		"SELECT 1 FROM pg_database WHERE datname = 'users_api_test'" | grep -q 1 \
+		|| docker compose exec -T postgres createdb -U users_api users_api_test
 	@USERS_API_STORAGE=postgres USERS_API_DATABASE_URL=$(TEST_DATABASE_URL) $(PYTHON) -m pytest
 
 .PHONY: db-up
