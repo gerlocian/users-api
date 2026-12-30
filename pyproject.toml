@@ -12,11 +12,16 @@ dependencies = [
     "fastapi>=0.168",  # first tested release; older Starlette TestClients need httpx, not httpx2
     "uvicorn[standard]>=0.30",
     "pydantic-settings>=2.4",
+    "pydantic[email]>=2.9",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.13",
 ]
 
 [project.optional-dependencies]
 dev = [
     "httpx2>=2.18",  # Starlette's TestClient prefers httpx2 over httpx
+    "mypy>=1.13",
     "pytest>=8",
     "ruff>=0.6",
 ]
@@ -27,6 +32,11 @@ include = ["app*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app", "migrations"]
 
 [tool.ruff]
 line-length = 100

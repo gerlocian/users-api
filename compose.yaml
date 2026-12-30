@@ -1,0 +1,34 @@
+# Local development and the real-store test run (make db-up / make test-postgres).
+# Ports are bound to 127.0.0.1 only; the credentials are for this machine alone.
+name: users-api
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: users_api
+      POSTGRES_PASSWORD: users_api
+      POSTGRES_DB: users_api
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U users_api -d users_api"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres-data:
